@@ -1,0 +1,38 @@
+{
+  "name": "saucedemo-e2e-tests",
+  "version": "1.0.0",
+  "description": "End-to-end web test automation for SauceDemo with Playwright and TypeScript",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^24.19.2",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.14.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.72.2"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:local": "playwright test --project=chromium --project=firefox",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:docker": "bash scripts/in-docker.sh npx playwright test",
+    "test:update-snapshots": "bash scripts/in-docker.sh npx playwright test --project=visual --update-snapshots",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  }
+}
