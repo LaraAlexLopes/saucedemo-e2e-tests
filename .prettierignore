@@ -3,3 +3,4 @@ reports
 test-results
 package-lock.json
 tests/__screenshots__
+.github/issues-draft
