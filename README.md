@@ -31,20 +31,20 @@ Playwright Test · TypeScript · axe-core · Faker · Docker · GitHub Actions
 
 ## Findings
 
-SauceDemo ships users with planted defects. Each defect has a test that asserts the **expected** behaviour, marked with `test.fail()` and tagged `@known-issue`. It passes while the defect exists and fails, as "expected to fail, but passed", if the defect is fixed. Each test was checked to fail for the documented reason, not because of a timeout or a wrong locator.
+SauceDemo ships users with planted defects. Each defect is tracked as a [GitHub issue](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues?q=is%3Aissue) and has a test that asserts the **expected** behaviour, marked with `test.fail()` and tagged `@known-issue`. It passes while the defect exists and fails, as "expected to fail, but passed", if the defect is fixed. Each test was checked to fail for the documented reason, not because of a timeout or a wrong locator.
 
-| ID    | User                      | Defect                                                                                                             |
-| ----- | ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| KI-01 | `problem_user`            | All 6 products show the same image                                                                                 |
-| KI-02 | `problem_user`            | Sorting is ignored: the list stays A to Z                                                                          |
-| KI-03 | `problem_user`            | Only 3 of the 6 products can be added to the cart, and they cannot be removed                                      |
-| KI-04 | `problem_user`            | At checkout, the last name typed goes into the first name field, so the order cannot continue                      |
-| KI-05 | `error_user`              | Adding and removing products throws JavaScript errors: only 3 of 6 are added                                       |
-| KI-06 | `error_user`              | The checkout accepts an empty last name, and Finish never completes the order                                      |
-| KI-07 | `performance_glitch_user` | Login takes about 5 seconds (budget: 2 seconds)                                                                    |
-| KI-08 | `visual_user`             | Random wrong prices on the inventory, while checkout charges the real ones. The backpack shows the not-found image |
-| KI-09 | `standard_user`           | **Reset App State** empties the cart, but the products keep showing **Remove** until the page reloads              |
-| KI-10 | any                       | The login page has accessibility violations: no `h1`, and content outside landmarks (moderate)                     |
+| ID                                                                      | User                      | Defect                                                                                                             |
+| ----------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [KI-01](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/1)  | `problem_user`            | All 6 products show the same image                                                                                 |
+| [KI-02](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/2)  | `problem_user`            | Sorting is ignored: the list stays A to Z                                                                          |
+| [KI-03](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/3)  | `problem_user`            | Only 3 of the 6 products can be added to the cart, and they cannot be removed                                      |
+| [KI-04](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/4)  | `problem_user`            | At checkout, the last name typed goes into the first name field, so the order cannot continue                      |
+| [KI-05](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/5)  | `error_user`              | Adding and removing products throws JavaScript errors: only 3 of 6 are added                                       |
+| [KI-06](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/6)  | `error_user`              | The checkout accepts an empty last name, and Finish never completes the order                                      |
+| [KI-07](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/7)  | `performance_glitch_user` | Login takes about 5 seconds (budget: 2 seconds)                                                                    |
+| [KI-08](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/8)  | `visual_user`             | Random wrong prices on the inventory, while checkout charges the real ones. The backpack shows the not-found image |
+| [KI-09](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/9)  | `standard_user`           | **Reset App State** empties the cart, but the products keep showing **Remove** until the page reloads              |
+| [KI-10](https://github.com/LaraAlexLopes/saucedemo-e2e-tests/issues/10) | any                       | The login page has accessibility violations: no `h1`, and content outside landmarks (moderate)                     |
 
 KI-09 affects the regular user and is not among the planted defects SauceDemo documents. It was found while exploring the menu.
 
