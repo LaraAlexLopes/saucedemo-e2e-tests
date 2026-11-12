@@ -8,7 +8,6 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  // Local: 2 navegadores em paralelo (máquina com 8 GB de RAM). Ajuste com PW_WORKERS=n.
   workers: process.env.CI ? 4 : Number(process.env.PW_WORKERS ?? 2),
   snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
   reporter: process.env.CI

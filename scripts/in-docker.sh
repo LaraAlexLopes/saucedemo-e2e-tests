@@ -4,8 +4,6 @@ set -euo pipefail
 VERSION="$(node -p "require('@playwright/test/package.json').version")"
 IMAGE="mcr.microsoft.com/playwright:v${VERSION}-noble"
 
-# Limite de memória: se estourar, só o container morre (não o VS Code/Chrome).
-# Ajuste com DOCKER_MEMORY=4g, por exemplo.
 MEM="${DOCKER_MEMORY:-3g}"
 
 docker run --rm --ipc=host \
